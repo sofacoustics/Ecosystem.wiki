@@ -137,6 +137,8 @@ Widgets provide the functionality to process uploading datafiles, store the resu
 
 The process is shown in the figure below: The upload of a file triggers two processes: 1) The storage of the file as a Datafile, and 2) The Service processing the file. Here, the Widget controls which Service is run. A Service is a pre-defined algorithm extracting some information from the file or visualizing the data in the file in some specific way. Currently, a Service can be any Octave or Python script. Note that Services cannot be modified or created by the users. Because of security reasons, new Services can only be added by the Ecosystem developer team. 
 
+![image](https://github.com/user-attachments/assets/dadd97b0-998f-4e48-adee-1e16fd750465)
+
 The results of the Service are saved in the Cache. When accessing the Datafile while browsing, the cached results are shown to the user in a View. Both, the Service and the View belong together and are controlled by the selected Widget. 
 
 The Ecosystem provides some pre-defined widgets: 
@@ -150,7 +152,8 @@ The Ecosystem provides some pre-defined widgets:
 * Geometry: BezierPPM: The file is supposed to represents the parameters of the BezierPPM. and the service creates a mesh with the BezierPPM parametrized by that file parameters. The View is a plugin for the interaction with a 3D mesh. 
 
 Further, the following Widgets do not need a Service, but have a specific View:
-Ge* ometry: Mesh: Show a 3D mesh and let the user interact with it. 
+
+* Geometry: Mesh: Show a 3D mesh and let the user interact with it. 
 * Image: Display an image, provide some basic operations such as rotation and zoom. 
 * Audio: Show a simple audio player, provide the option to play the audio. 
 * Properties: Display some basic properties of the Datafile such as the size, the date of creation. 
@@ -158,3 +161,53 @@ Ge* ometry: Mesh: Show a 3D mesh and let the user interact with it.
 
 Note that other widgets can be added if requested by the community. 
 
+## Download process
+
+The Ecosystem provides the download by means of the user going to the Ecosystem website and clicking on a download link and a client automatically downloading the requested datafiles. 
+
+### Manual download
+
+The user can trigger the download of a specific datafile of a specific dataset by clicking on “Datasets”, then on one of the dataset names, then a click on one of the datafile names will triggers the download. 
+
+If the database has a DOI, the user can also download the whole database as a TAR file by clicking on “Download” and then selecting the link named “TAR format” (Note that this functionality is not provided at the Frontend yet, it is available from the Backend only).  
+
+### Machinable download
+
+A more convenient access to the data is provided by an interface to remote clients. This enables machinable download of specific datafiles or the whole database as a structure of datafiles. The machinable download is implemented as JSON files containing links to datafiles accompanied by metadata such that a machine can easily find the requested data. 
+
+Two types of JSON files are provided: 
+
+* A list of all databases in the Ecosystem: https://ecosystem.sonicom.eu/databases?type=json. Note that this link is provided on the landing page of the databases, however, remote clients can have this link hard-coded to access the list of all databases in the Ecosystem. This link returns a JSON file containing, per database, the database title, subtitle, production year, creation date, last update date, the database ID, and database URL. With the help of the database ID, the link to a specific database can be created. Or, the database URL can be used to directly access the database-specific JSON file. 
+* A database-specific JSON file: https://ecosystem.sonicom.eu/databases/ID/download?type=json, with the ID being the ID of the database, obtained, e.g., from the list of all databases, see above. This link returns a JSON file containing, per dataset, the dataset name, ID, and description as well as names, IDs, types, and URL of every datafile of that dataset. In the simplest case, the client can use that URL to download the requested datafile. 
+
+As examples, we provide the following code for the remote clients: 
+* databaseList: This code displays the list of all databases, including their IDs. This way, the user can get the ID of the database of interest. 
+* databaseDownload(databaseID, downloadPath): This code downloads the database given by databaseID to the local path given by downloadPath. The directory structure will be: downloadPath/datasetName/datafileDefinitionName/DatafileName.
+* toolList: This code displays the list of all tools, including their IDs. This way, the user can get the ID of the tool of interest. 
+
+These clients can be downloaded from the Ecosystem webpage directly, or they can be found in the Github code repository: https://github.com/sofacoustics/Ecosystem/tree/dev/laravel/public/clients. We currently provide clients for Octave, Matlab, and Python, however, the clients are not limited to these specific programming languages. 
+
+## Visibility and publication 
+
+The visibility and publication of the database is handled by “Manage Visibility”. 
+
+### Expose and Hide: Publication without a DOI
+
+When a database is created, it is private, i.e., only visible to the user creating it (and the Ecosystem administrators). This facilitates careful input of metadata, collection of which can take a longer period of time. 
+
+The database can be exposed to others as soon as the user wishes to do so, which is most probably after having all the metadata clarified and correctly input. To this end, the user can click on “Expose” and after having the warnings confirmed, the database will be visible to everybody, even anonymous visitors of the Ecosystem. Hence, this step corresponds to a publication of the data. The only difference to a publication with DOI is that after having the data exposed, it still can be modified and the new datasets added. 
+
+After being published without a DOI, the database can be hidden again by clicking “Hide”. While this will hide the database and it will be visible only to the user who created it, note that because the database was publicly available in the meantime, privacy cannot be guaranteed.
+
+### Assign a DOI: Publication with a DOI
+
+The next step is to assign a DOI. This can be done by clicking on “Assign a DOI”. Note that this can be done only if all required metadata are provided. Technically, these metadata will be sent to the backend, they will be validated by the backend, the backend review process will be started, the DOI created by the backend, will be collected, and the review will be aborted. The DOI will be shown on the frontend. 
+
+Note that the transfer of the metadata from the Ecosystem to the Datathek involves a translation of the Ecosystem metadata to the RADAR metadata format. Thus, some additional metadata are created, with the prominent example of a related identifier describing the back link from the Datathek to the corresponding database in the Ecosystem. Some metadata are modified, with an example being the database title, which get a postfix describing whether it’s a database or a tool and including the Ecosystem ID. This is required because in RADAR, the title needs to be unique across all collections, while in the Ecosystem, the same titles can apply to database and tool, and also across the databases. The details of the metadata translation from the Ecosystem to RADAR are described ???. 
+
+Note also that assigning the DOI is irreversible – once assigned, it cannot be revoked or reassigned. The data and metadata can still be modified, though, as far as the database is not published with DOI yet. This way, the DOI can be assigned to be reported, e.g., in a paper-review process, while modifications of the datasets and metadata are still possible. 
+
+Once the data collection is accomplished and the database completed, the database can be published with DOI. The difference to having the database exposed is important: after having the database published with DOI, it cannot be modified anymore. The publication with DOI can be done by clicking on “Publish with DOI”. 
+
+Technically, the metadata will be updated in the backend, validated again, then all datafiles will be copied to the backend. There, we create a container with the same structure as for the download, namely, datasetName\datafileDefinitionName\DatafileName. Once the copying process has been completed, any modification of the data and metadata will be disabled and the Datathek curator will be notified to review the submission. If the Curator approves the submission, the database will be published at the Datathek and the DOI will be activated. If the Curator rejects the submission, the state reverts to that before starting the publication process and the user will be notified with Curator’s comments via email. 
+Once approved, the database will be locked and published at the Ecosystem and the Datathek. 
