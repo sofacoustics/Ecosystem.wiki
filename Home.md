@@ -232,3 +232,35 @@ As for the functionality provided for databases, the following differences apply
 * No option to hide, a tool is visible right after having it created and uploaded. This is because the tool is added to the Ecosystem in a single step. 
 
 Besides these differences, a Tool can be thought as a simplified Database having a different purpose. By creating nearly the same user interface for both Databases and Tools, we hope to simplify the usage of the Ecosystem.
+
+# User management, interaction, and legal aspects
+
+## User account
+
+While everybody can anonymously browse and download the data, new contributions require a registration and link of the user to the user’s ORCID. 
+
+To this end, a new user, even when registered, cannot add databases or tools. They have to link their account with ORCID first. With such a link, their name and ORCID ID are retrieved from the ORCID system. This way, the actual name of the user is verified, and the research history of a user can be tracked back. With that measure, we hope to limit the pool of contributors to actual researchers and to reduce the number of fake registrations. 
+Currently, the user can revoke the link to ORCID and modify the name. This would also post-hoc modify the displayed name of the person who uploaded related databases. This is an unwanted behaviour and we will address that soon. 
+
+## Comments
+
+ORCID-approved users can comment on databases and tools. This way, feedback can be provided to the data creators. Also, discussions can be triggered, ideally, leading to data improvements or even creating new data and tools. 
+
+By providing the functionality to comment on the Ecosystem’s resources, combined with the ability of only ORCID-approved researches to fully experience and contribute, the Ecosystem fulfils the objective “Enable other stakeholders to contribute and interact”.
+
+Note that the commenting functionality is currently quite rudimentary. Depending on the initial feedback, we might expand it in the desired directions. 
+
+## Legal aspects
+
+For the service provided by the Ecosystem, terms of service have been established jointly with the Press and Legal departments of the OeAW. The terms of service are available for every visitor of the Ecosystem at https://ecosystem.sonicom.eu/terms-of-use. 
+
+In summary, the terms of service advise the visitors about the following: 
+* The SONICOM Ecosystem is a research-data repository, operated by the OeAW. 
+* It provides access to spatial-hearing research data. 
+* Its services, including archiving, web-publication, metadata assignment, and API, adhere to FAIR principles.
+* It is open for non-military research data and offers various access modes, including private, embargoed, and open content.
+* It is primarily intended for the archiving and dissemination of anonymised and pseudo-anonymised data. All users submitting data must ensure that research data originally containing personal data is either anonym, anonymised, or fully consent cleared.
+* In order to address data protection, it acts as a data processor under GDPR for personal data handled on behalf of users contributing their data.
+
+The terms of service further outline responsibilities and liabilities for the repository, data depositors, and users, stressing adherence to scientific practice guidelines. It also lists the technical and organizational measures, as well as the data subprocessors. 
+
