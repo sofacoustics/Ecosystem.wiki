@@ -211,3 +211,24 @@ Once the data collection is accomplished and the database completed, the databas
 
 Technically, the metadata will be updated in the backend, validated again, then all datafiles will be copied to the backend. There, we create a container with the same structure as for the download, namely, datasetName\datafileDefinitionName\DatafileName. Once the copying process has been completed, any modification of the data and metadata will be disabled and the Datathek curator will be notified to review the submission. If the Curator approves the submission, the database will be published at the Datathek and the DOI will be activated. If the Curator rejects the submission, the state reverts to that before starting the publication process and the user will be notified with Curator’s comments via email. 
 Once approved, the database will be locked and published at the Ecosystem and the Datathek. 
+
+# Tools
+
+A tool is usually thought as a software, however, in the Ecosystem, a tool also can be:
+* “Text”, which when linked to a specific database can provide documentation for that database; 
+* “Physical object”, which can be used to provide descriptions of physical objects such as headphones, loudspeakers, rooms, etc;
+* “Model”, which can be used to provide code and data for a single model such as an AI model;
+* “Other”, which can be anything but not a data (which is supposed to be stored as a database).
+
+Most of the information provided for Databases applies to the Tools.  Also, a DOI can be assigned to a Tool in the same as to a Database. However, the logical structure of a Tool is much simpler because it consists only of a single file and the metadata. The metadata are the same as those describing a database. 
+
+Taken together, the structure of a “Tool”, the collection of Tools embedded in the Ecosystem, together with the collection of Databases is shown in the figure below. 
+
+![image](https://github.com/user-attachments/assets/9f4efea1-e3b6-46b1-9f32-33102b8ede1c)
+
+As for the functionality provided for databases, the following differences apply to tools: 
+* No dataset, just a single file, consequently, no partial download. If a tool consists of multiple files, the user can locally store them in a ZIP container and then upload the container as a single file. 
+* No visualisation, consequently, no widgets, no services, no views. The metadata may provide links to external visualizations, though. 
+* No option to hide, a tool is visible right after having it created and uploaded. This is because the tool is added to the Ecosystem in a single step. 
+
+Besides these differences, a Tool can be thought as a simplified Database having a different purpose. By creating nearly the same user interface for both Databases and Tools, we hope to simplify the usage of the Ecosystem.
