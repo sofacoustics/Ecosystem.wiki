@@ -82,15 +82,6 @@ Our Laravel configuration considers additionally the following plug-ins:
 
 The software is further embedded in the GitHub development environment. We use the GitHub “Issue” feature to manage software issues such as bugs, feature requests, or questions about the development and testing. We further use the Github “Wiki” feature to provide the documentation of the Ecosystem.
 
-### Workflow for a release
-
-* test your code on the dev server, commit the code to be released to the 'dev' branch.
-* in 'dev', tag that commit with 'vX.Y.Z' where X, Y, Z are the major, minor, and patch numbers, respectively.
-* push code and tags
-* checkout 'live', merge from 'dev' to 'live', push.
-* on the live server: pull and checkout that tag: git checkout vX.Y.Z
-* check the live server if alive and working.
-
 # Databases 
 
 In the Ecosystem, a database is a collection of metadata and research data. In the following, we describe the logical structure of a database, describe processes such as the data upload, the visibility management, the publication, and the download. 
