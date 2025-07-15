@@ -18,7 +18,9 @@ Owner: At the Ecosystem: "Persistently Publish":
 Admins: 
 * Check if the Ecosystem entries are valid
 * Check if all the data have been uploaded to the Datathek
-* If all good: in the Ecosystem, "Datathek": Button "Approve..."
+* If all good: 
+  * In the Ecosystem, "Datathek": Button "Approve..."
+  * In the Ecosystem, a few minutes later: Button "Retrieve Publication Year"
 * If problems: 
   * In the Ecosystem, "Datathek": Button "Reject..."
   * In the Datathek, remove the datafiles (Not the dataset! This would delete the DOI!)
