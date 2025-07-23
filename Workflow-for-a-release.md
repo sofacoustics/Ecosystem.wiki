@@ -5,7 +5,7 @@
 3. On the staging server: 
   * Pull the code: pull origin dev
   * Migrate the database: laravel/artisan migrate
-  * Check if ~/lib/SOFAtoolbox is the same on dev and staging server. 
+  * Check if ~/lib/SOFAtoolbox/SOFAtoolbox is the same on dev and staging server. 
   * Test the website. If problems repeat from step #1. Iterate until happy. 
 4. Checkout 'live' branch, merge from 'dev' to 'live', 
 5. In 'live' branch, tag that commit with 'vX.Y.Z' where X, Y, Z are the major, minor, and patch numbers, respectively.
