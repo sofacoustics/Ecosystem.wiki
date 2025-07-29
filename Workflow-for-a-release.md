@@ -5,7 +5,7 @@
 3. On the staging server: 
   * Pull the code: pull origin dev
   * Migrate the database: laravel/artisan migrate
-  * Check if SOFA Toolbox needs an update. If yes, in ~/lib/SOFAtoolbox/SOFAtoolbox/ do git pull. 
+  * SOFA Toolbox update (if required): In ~/lib/SOFAtoolbox/SOFAtoolbox/ do git pull. 
   * Test the website. If problems repeat from step #1. Iterate until happy.
   * Ultimate tests: 
     * Bulk upload on https://sonicom-staging.amtoolbox.org/databases/4 as Admin
@@ -19,7 +19,7 @@
   * Pull the code: git pull
   * Checkout that tag: git checkout vX.Y.Z
   * laravel/artisan migrate
-  * Check if SOFA Toolbox needs an update. If yes, in ~/lib/SOFAtoolbox/SOFAtoolbox/ do git pull. 
+  * SOFA Toolbox update (if required): In ~/lib/SOFAtoolbox/SOFAtoolbox/ do git pull. 
   * Check the live server if alive and working:
     * https://ecosystem.sonicom.eu/about: correct version? 
     * Bulk upload on https://ecosystem.sonicom.eu/databases/28
