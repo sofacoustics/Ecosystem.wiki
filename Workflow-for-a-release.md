@@ -1,7 +1,7 @@
 ### Workflow for a release
 
 1. Test your code on the dev server, commit the code to be released to the 'dev' branch.
-2. Copy the 'live' database to 'staging' database.
+2. Copy the 'live' database to 'staging' database (don't know how to do this, skipping).
 3. On the staging server: 
   * Pull the code: pull origin dev
   * Migrate the database: laravel/artisan migrate
