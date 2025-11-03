@@ -13,12 +13,12 @@
 4. Checkout 'live' branch, merge from 'dev' to 'live'.
 5. In 'live' branch, tag that commit with 'vX.Y.Z' where X, Y, Z are the major, minor, and patch numbers, respectively.
 6. Push code and tags.
-7. On the staging server: switch to live, reset hard, pull and checkout that tags: git pull origin live && git checkout vX.Y.Z
+7. On the staging server: switch to live, reset hard, pull the code, fetch all tags and checkout that tag: git pull origin live && git fetch --tags && git checkout vX.Y.Z
 8. Sanity check of the website on the staging server: 
   * https://sonicom-staging.amtoolbox.org/about: correct version?
 9. On the live server (ubuntu-vm-2): 
-  * Checkout that release: git pull origin live && git checkout vX.Y.Z
-  * laravel/artisan migrate
+  * Checkout that release: git pull origin live && git fetch --tags && git checkout vX.Y.Z
+  * Migrate the database: ./laravel/artisan migrate
   * SOFA Toolbox update (if required): git -C ~/lib/SOFAtoolbox/ pull. 
   * Check the live server if alive and working:
     * https://ecosystem.sonicom.eu/about: correct version? 
