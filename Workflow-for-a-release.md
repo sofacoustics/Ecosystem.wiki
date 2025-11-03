@@ -2,7 +2,7 @@
 
 1. Test your code on the dev server, commit the code to be released to the 'dev' branch.
 2. Copy the 'live' database to 'staging' database.
-3. On the staging server: 
+3. On the staging server (ubuntu-vm-3): 
   * Pull the code: pull origin dev
   * Migrate the database: laravel/artisan migrate
   * SOFA Toolbox update (if required): git -C ~/lib/SOFAtoolbox/ pull.  
@@ -16,7 +16,7 @@
 7. On the staging server: switch to live, reset hard, pull and checkout that tags: git pull origin live && git checkout vX.Y.Z
 8. Sanity check of the website on the staging server: 
   * https://sonicom-staging.amtoolbox.org/about: correct version?
-9. On the live server: 
+9. On the live server (ubuntu-vm-2): 
   * Checkout that release: git pull origin live && git checkout vX.Y.Z
   * laravel/artisan migrate
   * SOFA Toolbox update (if required): git -C ~/lib/SOFAtoolbox/ pull. 
