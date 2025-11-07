@@ -3,14 +3,15 @@
 1. Test your code on the dev server, commit the code to be released to the 'dev' branch.
 2. Copy the 'live' database to 'staging' database.
 3. On the staging server (ubuntu-vm-3): 
-  * Pull the code: `pull origin dev`
+  * Checkout 'dev': `git checkout dev`
+  * Pull the code: `git pull origin dev`
   * Migrate the database: laravel/artisan migrate
   * SOFA Toolbox update (if required): git -C ~/lib/SOFAtoolbox/ pull.  
   * Test the website. If problems repeat from step #1. Iterate until happy.
   * Ultimate tests: 
     * Bulk upload on https://sonicom-staging.amtoolbox.org/databases/4 as Admin
     * Bulk upload on https://sonicom-staging.amtoolbox.org/databases/4 as "Piotr NOT Admin"
-4. Checkout 'live' branch, merge from 'dev' to 'live'.
+4. Checkout 'live' branch (`git checkout live`), merge from 'dev' to 'live' (`git merge dev`).
 5. In 'live' branch, tag that commit with 'vX.Y.Z' where X, Y, Z are the major, minor, and patch numbers, respectively.
 6. Push code and tags.
 7. On the staging server: switch to live, reset hard, pull the code, fetch all tags and checkout that tag: `git pull origin live && git fetch --tags && git checkout vX.Y.Z`
