@@ -12,7 +12,7 @@
     * Bulk upload on https://sonicom-staging.amtoolbox.org/databases/4 as Admin
     * Bulk upload on https://sonicom-staging.amtoolbox.org/databases/4 as "Piotr NOT Admin"
 4. Checkout 'live' branch (`git checkout live`), merge from 'dev' to 'live' (`git merge dev`).
-5. In 'live' branch, tag that commit with 'vX.Y.Z' where X, Y, Z are the major, minor, and patch numbers, respectively.
+5. In 'live' branch, tag that commit with 'vX.Y.Z' where X, Y, Z are the major, minor, and patch numbers, respectively (`git tag vX.Y.Z`).
 6. Push code and tags.
 7. On the staging server: switch to live, reset hard, pull the code, fetch all tags and checkout that tag: `git pull origin live && git fetch --tags && git checkout vX.Y.Z`
 8. Sanity check of the website on the staging server: 
