@@ -11,9 +11,10 @@
   * Ultimate tests: 
     * Bulk upload on https://sonicom-staging.amtoolbox.org/databases/4 as Admin
     * Bulk upload on https://sonicom-staging.amtoolbox.org/databases/4 as "Piotr NOT Admin"
-4. Checkout 'live' branch (`git checkout live`), merge from 'dev' to 'live' (`git merge dev`).
-5. In 'live' branch, tag that commit with 'vX.Y.Z' where X, Y, Z are the major, minor, and patch numbers, respectively (`git tag vX.Y.Z`).
-6. Push code and tags.
+4. On your computer: 
+  * Checkout 'live' branch (`git checkout live`), merge from 'dev' to 'live' (`git merge dev`).
+  * In 'live' branch, tag that commit with 'vX.Y.Z' where X, Y, Z are the major, minor, and patch numbers, respectively (`git tag vX.Y.Z`).
+  * Push code and tags.
 7. On the staging server:
   * switch to live (`git checkout live`)
   * reset hard (`git reset --hard`)
