@@ -22,7 +22,8 @@
 8. Sanity check of the website on the staging server: 
   * https://sonicom-staging.amtoolbox.org/about: correct version?
 9. On the live server (ubuntu-vm-2): 
-  * Checkout that release: `git pull origin live && git fetch --tags && git checkout vX.Y.Z`
+  * Prepare git: `git pull origin live && git fetch --tags`
+  * Checkout that release: `git checkout vX.Y.Z`
   * Migrate the database: ./laravel/artisan migrate
   * SOFA Toolbox update (if required): git -C ~/lib/SOFAtoolbox/ pull. 
   * Check the live server if alive and working:
