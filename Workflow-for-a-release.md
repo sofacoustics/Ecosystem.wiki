@@ -16,8 +16,8 @@
   * In 'live' branch, tag that commit with 'vX.Y.Z' where X, Y, Z are the major, minor, and patch numbers, respectively (`git tag vX.Y.Z`).
   * Push code and tags.
 7. On the staging server:
-  * switch to live (`git checkout live`)
   * reset hard (`git reset --hard`)
+  * switch to live (`git checkout live`)
   * pull the code, fetch all tags and checkout that tag: `git pull origin live && git fetch --tags && git checkout vX.Y.Z`
 8. Sanity check of the website on the staging server: 
   * https://sonicom-staging.amtoolbox.org/about: correct version?
