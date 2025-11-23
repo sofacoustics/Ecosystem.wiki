@@ -15,6 +15,7 @@
   * Checkout 'live' branch (`git checkout live`), merge from 'dev' to 'live' (`git merge dev`).
   * In 'live' branch, tag that commit with 'vX.Y.Z' where X, Y, Z are the major, minor, and patch numbers, respectively (`git tag vX.Y.Z`).
   * Push code and tags.
+  * Checkout 'dev' branch (`git checkout dev`)
 7. On the staging server:
   * reset hard (`git reset --hard`)
   * switch to live (`git checkout live`)
