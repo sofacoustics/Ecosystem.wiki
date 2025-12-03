@@ -25,7 +25,7 @@
 9. On the live server (ubuntu-vm-2): 
   * Prepare git: `git pull origin live && git fetch --tags`
   * Checkout that release: `git checkout vX.Y.Z`
-  * Migrate the database: ./laravel/artisan migrate
+  * Migrate the database: `laravel/artisan migrate`
   * SOFA Toolbox update (if required): git -C ~/lib/SOFAtoolbox/ pull. 
   * Check the live server if alive and working:
     * https://ecosystem.sonicom.eu/about: correct version? 
