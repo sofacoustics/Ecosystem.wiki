@@ -5,7 +5,7 @@
 3. On the staging server (ubuntu-vm-3): 
   * Checkout 'dev': `git checkout dev`
   * Pull the code: `git pull origin dev`
-  * Migrate the database: laravel/artisan migrate
+  * Migrate the database: `laravel/artisan migrate`
   * SOFA Toolbox update (if required): git -C ~/lib/SOFAtoolbox/ pull.  
   * Test the website. If problems repeat from step #1. Iterate until happy.
   * Ultimate tests: 
