@@ -20,7 +20,7 @@ Admins:
 * Check if all the data have been uploaded to the Datathek
 * If all good: 
   * In the Ecosystem, "Datathek": Button "Approve..."
-  * In the Ecosystem, a few minutes later: Button "Retrieve Publication Year"
+  * In the Ecosystem, update the Publication Year (in the metadata).
 * If problems: 
   * In the Ecosystem, "Datathek": Button "Reject..."
   * In the Datathek, remove the datafiles (Not the dataset! This would delete the DOI!)
