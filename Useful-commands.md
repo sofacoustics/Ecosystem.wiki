@@ -7,3 +7,5 @@
 * To create a migration: `laravel/artisan make:migration add_something_to_my_table`
 
 * To rollback a migration: `laravel/artisan migrate:rollback`
+
+* To clear the caches of config, routes, views, and Cache: `laravel/artisan optimize:clear`
