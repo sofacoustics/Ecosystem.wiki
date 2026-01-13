@@ -5,7 +5,7 @@
 3. On the staging server (ubuntu-vm-3): 
   * Checkout 'dev': `git checkout dev`
   * Pull the code: `git pull origin dev`
-  * SOFA Toolbox update (if required): git -C ~/lib/SOFAtoolbox/ pull.  
+  * SOFA Toolbox update (if required): `git -C ~/lib/SOFAtoolbox/ pull`.  
   * Test the website. If problems repeat from step #1. Iterate until happy.
   * Ultimate tests: 
     * Bulk upload on https://sonicom-staging.amtoolbox.org/databases/28 as Admin
