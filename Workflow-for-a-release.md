@@ -26,7 +26,7 @@
 9. On the live server (ubuntu-vm-2): 
   * Prepare git: `git pull origin live && git fetch --tags`
   * Checkout that release: `git checkout vX.Y.Z`
-  * SOFA Toolbox update (if required): git -C ~/lib/SOFAtoolbox/ pull. 
+  * If required, update the SOFA Toolbox: `git -C ~/lib/SOFAtoolbox/ pull`. 
   * Check the live server if alive and working:
     * https://ecosystem.sonicom.eu/about: correct version? 
     * Bulk upload on https://ecosystem.sonicom.eu/databases/28 as "Piotr NOT Admin".
