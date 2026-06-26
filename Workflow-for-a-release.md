@@ -5,7 +5,7 @@
 3. On the staging server (ubuntu-vm-3): 
   * Checkout 'dev': `git checkout dev`
   * Pull the code: `git pull origin dev`
-  * Migrate: `laravel/artisan migrate`
+  * Start static seeders: `laravel/artisan db:seed --class StaticSeeder`
   * If required: Update the SOFA Toolbox: `git -C ~/lib/SOFAtoolbox/ pull`.  
   * Test the website. If problems repeat from step #1. Iterate until happy.
   * Ultimate tests: 
@@ -27,6 +27,7 @@
   * Prepare git: `git pull origin live && git fetch --tags`
   * Checkout that release: `git checkout vX.Y.Z`
   * If required, update the SOFA Toolbox: `git -C ~/lib/SOFAtoolbox/ pull`. 
+  * Start static seeders: `laravel/artisan db:seed --class StaticSeeder`
   * Check the live server if alive and working:
     * https://ecosystem.sonicom.eu/about: correct version? 
     * Bulk upload on https://ecosystem.sonicom.eu/databases/28 as "Piotr NOT Admin".
