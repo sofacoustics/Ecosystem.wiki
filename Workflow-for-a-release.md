@@ -23,7 +23,7 @@
   * switch to live (`git checkout live`)
   * pull the code, fetch all tags and checkout that tag: `git pull origin live && git fetch --tags --force && git checkout vX.Y.Z`
   * Sanity check of the website on the staging server: https://sonicom-staging.amtoolbox.org/about: correct version?
-9. On the live server (ubuntu-vm-2): 
+8. On the live server (ubuntu-vm-2): 
   * Prepare git: `git pull origin live && git fetch --tags --force`
   * Checkout that release: `git checkout vX.Y.Z`
   * If required, update the SOFA Toolbox: `git -C ~/lib/SOFAtoolbox/ pull`. 
