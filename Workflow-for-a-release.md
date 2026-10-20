@@ -4,7 +4,7 @@
 2. Copy the 'live' database to 'staging' database.
 3. On the staging server (ubuntu-vm-3): 
   * Checkout 'dev': `git checkout dev`
-  * Pull the code: `git pull ecosystem dev`
+  * Pull the code: `git pull origin dev`
   * Delete old logs: `rm laravel/storage/logs/*.log`
   * Start static seeders: `laravel/artisan db:seed --class StaticSeeder`
   * If required: Update the SOFA Toolbox: `git -C ~/lib/SOFAtoolbox/ pull`.  
@@ -22,10 +22,10 @@
 7. On the staging server:
   * reset hard (`git reset --hard`)
   * switch to live (`git checkout live`)
-  * pull the code, fetch all tags and checkout that tag: `git pull ecosystem live && git fetch --tags --force && git checkout vX.Y.Z`
+  * pull the code, fetch all tags and checkout that tag: `git pull origin live && git fetch --tags --force && git checkout vX.Y.Z`
   * Sanity check of the website on the staging server: https://sonicom-staging.amtoolbox.org/about: correct version?
 8. On the live server (ubuntu-vm-2): 
-  * Prepare git: `git pull ecosystem live && git fetch --tags --force`
+  * Prepare git: `git pull origin live && git fetch --tags --force`
   * Checkout that release: `git checkout vX.Y.Z`
   * If required, update the SOFA Toolbox: `git -C ~/lib/SOFAtoolbox/ pull`. 
   * Start static seeders: `laravel/artisan db:seed --class StaticSeeder`
