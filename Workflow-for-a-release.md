@@ -4,7 +4,7 @@
 2. Copy the 'live' database to 'staging' database.
 3. On the staging server (ubuntu-vm-3): 
   * Checkout 'dev': `git checkout dev`
-  * Pull the code: `git pull origin dev`
+  * Pull the code: `git pull ecosystem dev`
   * Delete old logs: `rm laravel/storage/logs/*.log`
   * Start static seeders: `laravel/artisan db:seed --class StaticSeeder`
   * If required: Update the SOFA Toolbox: `git -C ~/lib/SOFAtoolbox/ pull`.  
