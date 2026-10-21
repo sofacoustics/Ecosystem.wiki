@@ -1,1 +1,46 @@
 Here we provide the workflow required with adding a something to the MySQL tables in the Ecosystem. Example for a use case: add the Widget "CSV Viewer" for the Datatype "Other". 
+
+## Adding a new datafiletype
+
+If you want to add a new datafiletype, then add a new entry to `run()` function in the `laravel/database/seeders/Static/DatafiletypeSeeder.php` file. The entry would look something like this:
+
+    Datafiletype::updateOrCreate([ 'key' => 'test-datafiletype' ], # the string used instead of an ID to define relationships. This prevents ID drift between servers from breaking relationships
+      [
+        'name' => 'Test Datafiletype: (CSV)', # the string displayed in the Datafiletyp dropdown box
+        'default_widget' => Widget::where('key', 'properties')->first()->id, # the default widget
+        'extension' => '.csv',
+        'mimetypes' => 'text/csv',
+        'description' => 'Test data file type using static seeders'
+      ]
+    );
+
+## Adding a new widget
+
+You can add a new widget by adding a new entry to the `run()` function in the `laravel/database/seeders/Static/WidgetSeeder.php` file. The entry would look something like this:
+
+      [
+        'key' => 'test-csv-table', # a string unique to all widgets. This is used instead of the ID so that ID drift between servers won't break relationships.
+        'name' => 'A test CSV Table', # the name of the widget to appear in the widget dropdown.
+        'description' => 'A test widget to display CSV data as a table', # the description displayed underneath the widget dropdown
+        'view' => 'csv-table', # the name of the view to display for this widget
+      ],
+
+## Connecting the datafiletype to the widget
+
+Now that we have the new datafiletype and widget, we need to link the two together. Since one datafiletype can be displayed with more than  one widget, and a widget can be used by more than one datafiletype, this needs to be done in an additional table. Add a new entry to the `run()` function in the file `laravel/database/seeders/Static/DatafiletypeWidgetSeeder.php`. The entry should look something like this:
+
+    $datafiletype = Datafiletype::where('key', 'test-datafiletype')->first(); # Get the new datafiletype using its key
+    $datafiletype->widgets()->sync([ # add linking entries for the following widgets
+      Widget::where('key', 'properties')->first()->id => ['is_active' => 1], # Specify that the 'properties' widget can be used with the 'test-datafiletype' widget
+      Widget::where('key', 'csv-table')->first()->id => ['is_active' => 1], # Specify that the 'csv-table' widget can be used with the 'test-datafiletype' widget
+      Widget::where('key', 'test-csv-table')->first()->id => ['is_active' => 1], # Specify that the 'test-csv-table' widget can be used with the 'test-datafiletype' widget
+    ]);
+
+## Running the static seeders
+
+You can then run the static seeders manually as follows:
+
+    cd laravel
+    php artisan db:seed --force --class StaticSeeder
+
+Alternatively, if the code was checked in  from elsewhere. you can check out the code, which will run the static seeders automatically.
