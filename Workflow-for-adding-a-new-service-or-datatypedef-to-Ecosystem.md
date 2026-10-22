@@ -1,5 +1,20 @@
 Here we provide the workflow required with adding a something to the MySQL tables in the Ecosystem. Example for a use case: add the Widget "CSV Viewer" for the Datatype "Other". 
 
+## Adding a new service
+
+If you want to add a new service, then you must add it to the database/seeders/Static/ServiceSeeder.php file. Add a new entry to the `services` array in the `run()` function. E.g.:
+
+      [
+        'key' => 'my-new-service', # this must be unique to all services
+        'name' => 'My New Service',
+        'description' => 'Does something really funky!',
+        'exe' => 'sudo -u sonicom /opt/scripts/my-service-start-script.sh',
+        'parameters' => 'doSomething',
+        'timeout' => '900',
+      ],
+
+Then run the static seeders (see below).
+
 ## Adding a new datafiletype
 
 If you want to add a new datafiletype, then add a new entry to `run()` function in the `laravel/database/seeders/Static/DatafiletypeSeeder.php` file. The entry would look something like this:
