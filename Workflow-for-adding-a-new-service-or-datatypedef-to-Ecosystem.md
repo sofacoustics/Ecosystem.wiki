@@ -19,15 +19,15 @@ Then run the static seeders (see below).
 
 If you want to add a new datafiletype, then add a new entry to the `datafiletypes` array in the `run()` function in the file `laravel/database/seeders/Static/DatafiletypeSeeder.php`. The entry would look something like this:
 
-    Datafiletype::updateOrCreate([ 'key' => 'test-datafiletype' ], # the string used instead of an ID to define relationships. This prevents ID drift between servers from breaking relationships
-      [
-        'name' => 'Test Datafiletype: (CSV)', # the string displayed in the Datafiletyp dropdown box
-        'default_widget' => Widget::where('key', 'properties')->first()->id, # the default widget
-        'extension' => '.csv',
-        'mimetypes' => 'text/csv',
-        'description' => 'Test data file type using static seeders'
-      ]
-    );
+    [ 
+      'key' => 'test-datafiletype', # the string used instead of an ID to define relationships. This prevents ID drift between servers from breaking relationships
+      'name' => 'Test Datafiletype: (CSV)', # the string displayed in the Datafiletyp dropdown box
+      'default_widget' => Widget::where('key', 'properties')->first()->id, # the default widget
+      'extension' => '.csv',
+      'mimetypes' => 'text/csv',
+      'description' => 'Test data file type using static seeders'
+    ],
+
 
 ## Adding a new widget
 
