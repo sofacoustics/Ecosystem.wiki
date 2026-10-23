@@ -2,7 +2,7 @@ Here we provide the workflow required with adding a something to the MySQL table
 
 ## Adding a new service
 
-If you want to add a new service, then you must add it to the database/seeders/Static/ServiceSeeder.php file. Add a new entry to the `services` array in the `run()` function. E.g.:
+If you want to add a new service, then you must add it to the `laravel/database/seeders/Static/ServiceSeeder.php` file. Add a new entry to the `services` array in the `run()` function. E.g.:
 
       [
         'key' => 'my-new-service', # this must be unique to all services
@@ -38,6 +38,7 @@ You can add a new widget by adding a new entry to the `run()` function in the `l
         'name' => 'A test CSV Table', # the name of the widget to appear in the widget dropdown.
         'description' => 'A test widget to display CSV data as a table', # the description displayed underneath the widget dropdown
         'view' => 'csv-table', # the name of the view to display for this widget
+        'service_id' => Service::where('key', 'your-service-key')->first()->id, # Add this line if you want to connect the widget to a service
       ],
 
 ## Connecting the datafiletype to the widget
