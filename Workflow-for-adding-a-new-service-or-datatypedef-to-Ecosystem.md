@@ -31,7 +31,7 @@ If you want to add a new datafiletype, then add a new entry to `run()` function 
 
 ## Adding a new widget
 
-You can add a new widget by adding a new entry to the `run()` function in the `laravel/database/seeders/Static/WidgetSeeder.php` file. The entry would look something like this:
+You can add a new widget by adding a new entry to `datafiletypes` array in the `run()` function in the  file `laravel/database/seeders/Static/WidgetSeeder.php`. The entry would look something like this:
 
       [
         'key' => 'test-csv-table', # a string unique to all widgets. This is used instead of the ID so that ID drift between servers won't break relationships.
