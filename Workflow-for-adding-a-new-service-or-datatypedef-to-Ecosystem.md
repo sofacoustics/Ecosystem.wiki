@@ -54,9 +54,13 @@ Now that we have the new datafiletype and widget, we need to link the two togeth
 
 ## Running the static seeders
 
-You can then run the static seeders manually as follows:
+Log on to server via Terminal (e.g. Windows PowerShell), using your personal user name, and your private key file:
 
-    cd laravel
+    ssh -i "C:\Users\[user name]\.ssh\private_key_openssh" -p 22 sonicom@ubuntu-vm-1.kfs.oeaw.ac.at
+
+Now you can then run the static seeders manually as follows:
+
+    cd isf-sonicom-laravel/laravel/
     php artisan db:seed --force --class StaticSeeder
 
 Alternatively, if the code was checked in  from elsewhere. you can check out the code, which will run the static seeders automatically.
