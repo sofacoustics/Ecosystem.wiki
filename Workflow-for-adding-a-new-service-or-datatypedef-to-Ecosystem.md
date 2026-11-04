@@ -54,7 +54,7 @@ Now that we have the new datafiletype and widget, we need to link the two togeth
 
 ## Running the static seeders
 
-Log on to server via Terminal (e.g. Windows PowerShell), using your personal user name, and your private key file:
+Copy files to server, or check them out. Then log on to server via Terminal (e.g. Windows PowerShell), using your personal user name, and your private key file:
 
     ssh -i "C:\Users\[user name]\.ssh\private_key_openssh" -p 22 sonicom@ubuntu-vm-1.kfs.oeaw.ac.at
 
