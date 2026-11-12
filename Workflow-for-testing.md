@@ -1,6 +1,6 @@
 # Dev
 
-Admin/only only: 
+Admin/Owner only: 
 * https://sonicom-dev.amtoolbox.org/databases/118
 * https://sonicom-dev.amtoolbox.org/databases/118/datasetdefs?
 * https://sonicom-dev.amtoolbox.org/databases/118/showdatasets?
@@ -14,19 +14,9 @@ Admin/only only:
 * https://sonicom-dev.amtoolbox.org/datasetdefs/251/edit?
 
 Anonymous:
-* https://sonicom-dev.amtoolbox.org/databases/1
-* https://sonicom-dev.amtoolbox.org/databases/118/datasetdefs?
-* https://sonicom-dev.amtoolbox.org/databases/118/showdatasets?
-* https://sonicom-dev.amtoolbox.org/databases/118/datasets/create?
-* https://sonicom-dev.amtoolbox.org/databases/118/update?
-* https://sonicom-dev.amtoolbox.org/databases/118/visibility?
-* https://sonicom-dev.amtoolbox.org/databases/118/purge?
-* https://sonicom-dev.amtoolbox.org/databases/118/datathek?
-* https://sonicom-dev.amtoolbox.org/databases/118/services?
-* https://sonicom-dev.amtoolbox.org/datasets/2245/edit?
-* https://sonicom-dev.amtoolbox.org/datasetdefs/251/edit?
-
-
+* Working: https://sonicom-dev.amtoolbox.org/databases/1
+* Working: https://sonicom-dev.amtoolbox.org/databases/1/datasetdefs?
+* Working: https://sonicom-dev.amtoolbox.org/databases/1/showdatasets?
 
 # Live
 Admin/only
