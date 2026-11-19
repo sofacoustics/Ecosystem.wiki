@@ -32,7 +32,7 @@
   * Check the live server if alive and working:
     * https://ecosystem.sonicom.eu/about: correct version? 
     * Bulk upload on https://ecosystem.sonicom.eu/databases/28 as "Piotr NOT Admin".
-    * Wait until https://ecosystem.sonicom.eu/databases/28/datathek? shows an empty Jobs table
-    * Check if https://ecosystem.sonicom.eu/databases/28/datathek? shows an empty Service Logs table
+    * Wait until https://ecosystem.sonicom.eu/admin/services shows an empty Jobs table
+    * Check if https://ecosystem.sonicom.eu/admin/services shows an empty Service Logs table
 
 Done!
