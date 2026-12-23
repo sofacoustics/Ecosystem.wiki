@@ -13,6 +13,16 @@
     * Bulk upload on https://sonicom-staging.amtoolbox.org/databases/28 as Admin
     * Bulk upload on https://sonicom-staging.amtoolbox.org/databases/28 as "Piotr NOT Admin"
     * Wait until https://sonicom-staging.amtoolbox.org/admin/services shows an empty Jobs table
+    * In the meantime, test in Incognito mode if accessible:
+      * https://sonicom-staging.amtoolbox.org/datafiles/49926
+      * https://sonicom-staging.amtoolbox.org/datasets/25640
+      * https://sonicom-staging.amtoolbox.org/databases/79/showdatasets?
+      * https://sonicom-staging.amtoolbox.org/databases/59
+    * and if not accessible: 
+      * https://sonicom-staging.amtoolbox.org/databases/90
+      * https://sonicom-staging.amtoolbox.org/databases/90/showdatasets?
+      * https://sonicom-staging.amtoolbox.org/datasets/26193
+      * https://sonicom-staging.amtoolbox.org/datafiles/51794
     * Check if https://sonicom-staging.amtoolbox.org/admin/services shows an empty Service Logs table
 4. On your computer: 
   * Checkout 'live' branch (`git checkout live`), merge from 'dev' to 'live' (`git merge dev`).
