@@ -1,6 +1,6 @@
 ### Workflow for a release
 
-1. Commit the code from your local repo to be released to the 'dev' branch, then test it on the dev server (`git pull`).
+1. Commit the code from your local repo to be released to the 'dev' branch, then test it on the dev server (`git pull origin dev`).
 2. Copy the 'live' database to 'staging' database.
 3. On the staging server (ubuntu-vm-3): 
   * Checkout 'dev': `git checkout dev`
